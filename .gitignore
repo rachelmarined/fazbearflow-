@@ -1,5 +1,5 @@
 build/
 dist/
-data/
+/data/
 nbproject/private/
 *.tmp
