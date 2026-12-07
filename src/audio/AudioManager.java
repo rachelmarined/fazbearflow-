@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class AudioManager implements Runnable {
 
-    public static final String[] MENU_TRACKS = {"menu", "map", "pizzeria", "showtime", "carousel", "lullaby"};
+    public static final String[] MENU_TRACKS = {"menu", "map", "pizzeria", "showtime", "carousel", "lullaby", "bite", "alone", "sleep", "solong", "fnafsong"};
     public static final String[] SFX = {"click", "connect", "fail", "victory", "jumpscare", "hint",
             "timeup", "unlock", "undo", "tick", "lose", "musicbox", "jumpscare2", "static", "foxyvideo", "freddyvideo", "bonnievideo", "toychicavideo", "gfreddyvideo", "moonvideo", "nchicavideo", "nbonnievideo"};
 

@@ -3,15 +3,15 @@ package levels;
 public class Night5 extends BaseLevel {
 
     public Night5() {
-        pair("gfreddy", 0, 8, 8, 0, 0xFF9A2E);
-        pair("chica", 3, 1, 3, 8, 0xFF3FB0);
-        pair("hippo", 2, 7, 3, 2, 0x9A4DFF);
-        pair("roxy", 4, 1, 8, 3, 0xC8C8D8);
-        pair("gfoxy", 4, 5, 8, 1, 0xD02850);
-        pair("moon", 4, 6, 6, 3, 0x7A86A0);
-        pair("sun", 5, 5, 6, 4, 0xFFD030);
-        pair("monty", 6, 2, 8, 2, 0x40E050);
-        pair("bonnie", 4, 8, 8, 8, 0x3AA0FF);
+        pair("gfreddy", 1, 3, 3, 1, 0xFF9A2E);
+        pair("chica", 4, 2, 7, 1, 0xFF3FB0);
+        pair("hippo", 3, 3, 4, 4, 0x9A4DFF);
+        pair("roxy", 2, 4, 6, 3, 0xC8C8D8);
+        pair("gfoxy", 4, 8, 8, 3, 0xD02850);
+        pair("moon", 2, 5, 3, 6, 0x7A86A0);
+        pair("sun", 5, 7, 5, 8, 0xFFD030);
+        pair("monty", 3, 4, 7, 3, 0x40E050);
+        pair("bonnie", 1, 2, 2, 1, 0x3AA0FF);
         frame = new float[]{12, 186, 526, 522};
         boardGrid = new float[]{64.5f, 65, 852, 848};
         timerPos = new float[]{292, 171};

@@ -178,6 +178,12 @@ public final class I18n {
         p("chkScore", "Puntaje: %d", "Score: %d");
         p("loading", "CARGANDO", "LOADING");
         p("chainInfo", "Version especial: algunos puntos vienen encadenados", "Special version: some dots come chained");
+        p("track.bite", "Join Us For A Bite", "Join Us For A Bite");
+        p("track.alone", "Never Be Alone", "Never Be Alone");
+        p("track.sleep", "Talking In Your Sleep", "Talking In Your Sleep");
+        p("track.solong", "It's Been So Long", "It's Been So Long");
+        p("track.fnafsong", "FNAF 1 Song", "FNAF 1 Song");
+        p("trackLocked", "BLOQUEADA - gana la noche %d", "LOCKED - win night %d");
     }
 
     public static void setLanguage(String code) { english = "en".equalsIgnoreCase(code); }

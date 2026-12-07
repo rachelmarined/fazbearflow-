@@ -198,7 +198,7 @@ public class SettingsScreen extends BaseScreen {
         });
         Table row = new Table();
         row.add(show).width(210).height(42).padRight(10);
-        row.add(ui.button(tr("changePass"), ui.gWine, () -> {
+        row.add(ui.button(tr("changePass"), ui.gGhost, () -> {
             click();
             UserManager.PasswordResult r = UserManager.changePassword(s, cur.getText(), np.getText(), cf.getText());
             switch (r) {
@@ -209,7 +209,7 @@ public class SettingsScreen extends BaseScreen {
                 case PASSWORD_MISMATCH: error(msg, "err.mismatch"); break;
                 default: error(msg, "err.io"); break;
             }
-        })).width(220).height(44);
+        })).width(220).height(42);
         t.add(row).padTop(6).center().row();
         t.add(msg).padTop(6).height(30).row();
 
@@ -341,6 +341,12 @@ public class SettingsScreen extends BaseScreen {
         t.add(lbl(tr("tracks"), 0.45f, Ui.T_GREEN_HI)).colspan(4).left().padTop(18).padBottom(6).row();
         for (String track : AudioManager.MENU_TRACKS) {
             final String trk = track;
+            int night = unlockNight(track);
+            if (night > 0 && !nightWon(s, night)) {
+                t.add(lbl(I18n.t("track." + track), 0.45f, Ui.T_GREEN_DIM)).width(190).left();
+                t.add(lbl(I18n.f("trackLocked", night), 0.4f, Ui.T_GREEN_DIM)).colspan(3).width(248).left().padLeft(6).height(46).row();
+                continue;
+            }
             t.add(lbl(I18n.t("track." + track), 0.45f, Ui.T_GREEN)).width(190).left();
             t.add(ui.button(tr("menuShort"), track.equals(s.prefs.menuTrack) ? ui.gWineOn : ui.gWine, () -> {
                 click();
@@ -385,4 +391,20 @@ public class SettingsScreen extends BaseScreen {
 
     @Override
     protected void drawFront(float delta) { frame.drawFront(); }
+
+    private static final String[] NIGHT_TRACKS = {"bite", "alone", "sleep", "solong", "fnafsong"};
+
+    private static int unlockNight(String track) {
+        for (int i = 0; i < NIGHT_TRACKS.length; i++) if (NIGHT_TRACKS[i].equals(track)) return i + 1;
+        return 0;
+    }
+
+    private static boolean nightWon(Session s, int night) {
+        synchronized (s) {
+            for (data.HistoryEntry h : s.stats.history) if (h.won && h.night == night) return true;
+        }
+        for (data.SaveSlot sl : s.loadSlots()) if (sl != null && sl.completed[night - 1]) return true;
+        data.SaveSlot cur = s.slot();
+        return cur != null && cur.completed[night - 1];
+    }
 }

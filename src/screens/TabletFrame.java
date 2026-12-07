@@ -29,8 +29,8 @@ class TabletFrame {
         this.titleKey = titleKey;
         Ui ui = screen.ui;
         back = screen.place(ui.button("◀", ui.gWine, () -> { screen.click(); screen.game.nav.pop(); }), X + 8, Y + 8, 50, 38);
-        screen.place(ui.button("<", ui.gWine, () -> { screen.click(); onArrow.accept(-1); }), X + 40, Y + 56, 54, 40);
-        screen.place(ui.button(">", ui.gWine, () -> { screen.click(); onArrow.accept(1); }), X + W - 94, Y + 56, 54, 40);
+        screen.place(ui.button("<", ui.tabletText, () -> { screen.click(); onArrow.accept(-1); }), X + 40, Y + 56, 54, 40);
+        screen.place(ui.button(">", ui.tabletText, () -> { screen.click(); onArrow.accept(1); }), X + W - 94, Y + 56, 54, 40);
         name = screen.place(ui.label("", 0.6f, Ui.T_GREEN_HI), X + 100, Y + 56, W - 200, 40);
         name.setAlignment(Align.center);
         ScrollPane.ScrollPaneStyle style = new ScrollPane.ScrollPaneStyle();
