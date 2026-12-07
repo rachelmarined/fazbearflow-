@@ -1,0 +1,22 @@
+<section id="q-pila-nav" class="q">
+<p class="eyebrow">Pregunta 08 · Pilas</p>
+<h2>“Enséñeme la pila de navegación de pantallas.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">screens › ScreenNavigator</p>
+<div class="ref"><p class="ln">10</p><p class="what">LinkedStack&lt;BaseScreen&gt; stack</p></div>
+<div class="ref"><p class="ln">14 → 16</p><p class="what">push(): apila al entrar a una pantalla</p></div>
+<div class="ref"><p class="ln">21 → 24</p><p class="what">pop(): despila al presionar regresar</p></div>
+<div class="ref"><p class="ln">25</p><p class="what">muestra la de arriba con peek()</p></div>
+<p class="cls">structures › LinkedStack (pila propia)</p>
+<div class="ref"><p class="ln">6</p><p class="what">public class LinkedStack&lt;T&gt;</p></div>
+<div class="ref"><p class="ln">22 · 28 · 36</p><p class="what">push · pop · peek</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">La pila de navegación está en el paquete screens, clase ScreenNavigator, línea 10. Es una pila hecha por mí, LinkedStack, del paquete structures. Cuando entro a una pantalla se apila con push, en la línea 16. Cuando presiono regresar se despila con pop, en la 24, y se muestra la que quedó arriba. La usé porque regresar funciona así: la última pantalla que abrí es la primera que se cierra.</p>
+</div>
+</div>
+<aside>LIFO = último en entrar, primero en salir. LinkedStack usa nodos enlazados, no ArrayList ni Stack de Java.</aside>
+</section>

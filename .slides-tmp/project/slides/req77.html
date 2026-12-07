@@ -1,0 +1,17 @@
+<section id="req77">
+<div class="head">
+<p class="eyebrow">7.7 Archivos binarios</p>
+<h2>Todo se guarda en archivos .dat</h2>
+</div>
+<table>
+<tr><th>Qué</th><th>Dónde (clase · línea)</th><th>Cómo</th></tr>
+<tr><td class="mono">Guardar</td><td class="mono">FileManager.write · 31</td><td>ObjectOutputStream a un .tmp y luego lo mueve encima del real</td></tr>
+<tr><td class="mono">Leer</td><td class="mono">FileManager.read · 51</td><td>ObjectInputStream; si falla devuelve null</td></tr>
+<tr><td class="mono">Clases que se guardan</td><td class="mono">data/ · implements Serializable</td><td>UserProfile, UserPreferences, UserStats, SaveSlot, HistoryEntry</td></tr>
+<tr><td class="mono">Archivo dañado o faltante</td><td class="mono">UserManager 52, 89, 91 · Session 22</td><td>Avisa CORRUPT, recrea prefs/stats, deja vacío el slot roto</td></tr>
+<tr><td class="mono">Sobrevive al cierre</td><td class="mono">AutoSaveThread · logout 75 · dispose 83</td><td>Guarda cada cierto tiempo y una vez más al salir</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “toda la información de la sección 6 se guarda y recupera desde archivos binarios. El progreso, las preferencias y las partidas deben sobrevivir al cierre. Se debe contemplar el caso en que un archivo no exista o esté dañado”.</p>
+<p><span class="ok">Se cumple en:</span> FileManager para todo; los casos de error en UserManager y Session.</p>
+<aside>La siguiente slide muestra la carpeta de cada usuario.</aside>
+</section>

@@ -1,0 +1,86 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T11:13:43Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Preguntas del profe — Fazbear Flow",
+ "order": [
+  "cover",
+  "como",
+  "q-juego",
+  "q-niveles",
+  "q-pantallas",
+  "q-elementos",
+  "q-polimorfismo",
+  "q-rec-archivos",
+  "q-rec-logica",
+  "q-pila-nav",
+  "q-pila-acciones",
+  "q-colas",
+  "q-hilos",
+  "q-temporizador",
+  "q-audio",
+  "q-logica",
+  "q-binarios",
+  "q-cierre",
+  "q-danado"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Cómo responder",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Las 4 clases base abstractas y sus hijas",
+   "start": "q-juego"
+  },
+  "s2": {
+   "description": "Una lista de la clase padre con 5 clases distintas",
+   "start": "q-polimorfismo"
+  },
+  "s3": {
+   "description": "Una en archivos y una en la lógica",
+   "start": "q-rec-archivos"
+  },
+  "s4": {
+   "description": "Navegación y deshacer, con pila propia",
+   "start": "q-pila-nav"
+  },
+  "s5": {
+   "description": "Eventos, sonidos y mensajes",
+   "start": "q-colas"
+  },
+  "s6": {
+   "description": "Temporizador, audio y lógica",
+   "start": "q-hilos"
+  },
+  "s7": {
+   "description": "Guardar, sobrevivir al cierre y archivos dañados",
+   "start": "q-binarios"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

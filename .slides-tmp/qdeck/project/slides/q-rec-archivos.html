@@ -1,0 +1,23 @@
+<section id="q-rec-archivos" class="q">
+<p class="eyebrow">Pregunta 06 · Recursividad</p>
+<h2>“Enséñeme una función recursiva en la gestión de archivos.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">data › FileManager</p>
+<div class="ref"><p class="ln">62</p><p class="what">deleteRecursive(File f)</p></div>
+<div class="ref"><p class="ln">63</p><p class="what">PARADA: si no existe, termina</p></div>
+<div class="ref"><p class="ln">64–68</p><p class="what">si es carpeta, recorre sus hijos</p></div>
+<div class="ref"><p class="ln">67</p><p class="what">se llama a sí misma con cada hijo</p></div>
+<div class="ref"><p class="ln">70</p><p class="what">borra el archivo o la carpeta ya vacía</p></div>
+<p class="cls">Otras dos en el mismo archivo</p>
+<div class="ref"><p class="ln">73</p><p class="what">collectProfiles(): para el ranking</p></div>
+<div class="ref"><p class="ln">93</p><p class="what">folderSize(): tamaño de la carpeta</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">En el paquete data, clase FileManager, línea 62: deleteRecursive. Sirve para borrar la carpeta de un usuario, que tiene subcarpetas como slots. La parada está en la línea 63: si el archivo no existe, termina. Si es una carpeta, en la línea 67 se llama a sí misma con cada hijo, y al final, en la 70, borra. Usé recursión porque una carpeta puede tener carpetas adentro y no sé cuántos niveles hay.</p>
+</div>
+</div>
+<aside>Las 2 partes de toda recursión: 1) la parada, 2) la llamada a sí misma con algo más pequeño (un hijo).</aside>
+</section>

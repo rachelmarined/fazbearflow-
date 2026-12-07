@@ -1,0 +1,15 @@
+<section id="req73" class="alt">
+<div class="head">
+<p class="eyebrow">7.3 Pilas · LIFO, el último que entra sale primero</p>
+<h2>2 pilas, hechas con una pila propia</h2>
+</div>
+<table>
+<tr><th>Pila</th><th>Dónde (clase · línea)</th><th>Apila (push)</th><th>Desapila (pop)</th></tr>
+<tr><td class="mono">Navegación de pantallas</td><td class="mono">ScreenNavigator · 10</td><td>Al avanzar a una pantalla (14)</td><td>Al presionar ◀ regresar (21)</td></tr>
+<tr><td class="mono">Deshacer trazos</td><td class="mono">FlowGame · 23</td><td>Al soltar un trazo (147)</td><td>Al presionar DESHACER (180)</td></tr>
+<tr><td class="mono">LinkedStack (la pila)</td><td class="mono">structures/LinkedStack · 6</td><td>push (22)</td><td>pop (28), peek (36)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “pila de navegación de pantallas: cada vez que el usuario avanza a una pantalla, esta se apila; al presionar regresar, se desapila y se muestra la anterior. Pila de acciones del jugador… para poder deshacer”. Para Flow Free (7.5): “deshacer el último trazo de camino”.</p>
+<p><span class="ok">Se cumple en:</span> ScreenNavigator (pantallas) y FlowGame.undo (deshacer), las dos usando LinkedStack.</p>
+<aside>La siguiente slide muestra el código de LinkedStack.</aside>
+</section>

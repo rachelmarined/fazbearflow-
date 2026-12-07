@@ -1,0 +1,16 @@
+<section id="req74">
+<div class="head">
+<p class="eyebrow">7.4 Colas · FIFO, el primero que entra sale primero</p>
+<h2>3 colas, el PDF pide mínimo 2</h2>
+</div>
+<table>
+<tr><th>Cola</th><th>Dónde (clase · línea)</th><th>Quién encola</th><th>Quién la procesa</th></tr>
+<tr><td class="mono">Eventos del juego</td><td class="mono">FlowGame · 22</td><td>post (94): toques, arrastres, deshacer, pista</td><td>LogicThread: take (25) → handle (96)</td></tr>
+<tr><td class="mono">Efectos de sonido</td><td class="mono">AudioManager · 22</td><td>play (43)</td><td>AudioThread: run (73)</td></tr>
+<tr><td class="mono">Mensajes en pantalla</td><td class="mono">ui/MessageQueue · 15</td><td>push (20)</td><td>render (24), 2,4 s cada uno</td></tr>
+<tr><td class="mono">LinkedQueue / SyncQueue</td><td class="mono">structures/</td><td>enqueue (14) / put (8)</td><td>dequeue (21) / take (14)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “cola de eventos del juego… procesados en orden por otro hilo; cola de efectos de sonido… sin bloquear el juego; cola de mensajes en pantalla… uno tras otro. Mínimo dos de estas tres colas”. Para Flow Free (7.5): “eventos de trazo del jugador procesados por el hilo de lógica”.</p>
+<p><span class="ok">Se cumple en:</span> las tres colas, hechas con LinkedQueue y SyncQueue propias.</p>
+<aside>La siguiente slide muestra el código de SyncQueue.</aside>
+</section>

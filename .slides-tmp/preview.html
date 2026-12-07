@@ -1,0 +1,517 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>* { margin: 0 } body { font: 32px/1.2 sans-serif }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate }
+aside { display: none !important } p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }</style><style>:root {
+  --bg: #130E1B;
+  --bg2: #1D1629;
+  --panel: #271E36;
+  --code: #0C0912;
+  --light: #F3ECE2;
+  --body: #CBC1D8;
+  --muted: #9E92B0;
+  --purple: #C097E8;
+  --amber: #F0B84A;
+  --green: #7FD6A4;
+}
+
+section {
+  padding: 128px;
+  background: var(--bg);
+  color: var(--light);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section.alt { background: var(--bg2); }
+section.statement { background: var(--purple); color: #1A1224; }
+
+h1, h2, h3 { font-family: 'Oswald', 'Trebuchet MS', sans-serif; margin: 0; font-weight: 600; }
+h1 { font-size: 120px; line-height: 1.0; color: var(--light); }
+h2 { font-size: 72px; line-height: 1.05; color: var(--light); }
+h3 { font-size: 36px; line-height: 1.15; color: var(--light); }
+p { margin: 0; font-size: 28px; line-height: 1.4; color: var(--body); }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.lead { font-size: 32px; color: var(--body); max-width: 1500px; }
+.where { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--amber); }
+.small { font-size: 24px; color: var(--muted); }
+.hl { color: var(--purple); font-weight: 600; }
+.hl2 { color: var(--amber); font-weight: 600; }
+.ok { color: var(--green); font-weight: 600; }
+
+.head { display: flex; flex-direction: column; gap: 12px; }
+
+.row { display: flex; gap: 32px; }
+.row > * { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+
+.card { background: var(--panel); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; border-left: 6px solid var(--purple); }
+.card.amber { border-left-color: var(--amber); }
+.card.green { border-left-color: var(--green); }
+.card .where { font-size: 24px; }
+.card .desc { font-size: 24px; line-height: 1.4; }
+
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.45; color: #E6DDF2; background: var(--code); border-radius: 16px; padding: 28px 32px; white-space: pre; border: 2px solid #33284A; }
+.code .k { color: var(--purple); }
+.code .c { color: #8C80A0; }
+.code .s { color: var(--amber); }
+
+table { border-collapse: collapse; width: 100%; font-size: 24px; }
+th { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-weight: 500; font-size: 26px; color: var(--amber); text-align: left; padding: 12px 18px; border-bottom: 2px solid var(--purple); }
+td { padding: 12px 18px; color: var(--body); border-bottom: 1px solid #3A2E4F; vertical-align: top; }
+td.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; color: var(--light); }
+
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.step { display: flex; gap: 24px; align-items: center; background: var(--panel); border-radius: 14px; padding: 16px 28px; }
+.step .n { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 36px; color: var(--amber); width: 48px; }
+.step p { font-size: 26px; }
+
+.pill { display: inline-block; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; background: var(--panel); color: var(--light); border-radius: 999px; padding: 6px 20px; }
+
+.qa { background: var(--panel); border-radius: 16px; padding: 22px 30px; display: flex; flex-direction: column; gap: 8px; }
+.qa .q { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 30px; color: var(--light); }
+.qa .a { font-size: 24px; color: var(--body); }
+
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.35s; }
+.fragment.visible { opacity: 1; transform: none; }
+
+.cover-title { font-size: 150px; color: var(--light); }
+.cover-sub { font-size: 36px; color: var(--body); max-width: 1300px; }
+.bigq { font-family: 'Oswald', 'Trebuchet MS', sans-serif; font-size: 72px; line-height: 1.1; color: #1A1224; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.5s ease-out both; }
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.25s; }
+.d3 { animation-delay: 0.4s; }
+.d4 { animation-delay: 0.55s; }
+
+section.statement h2 { color: #1A1224; }
+section.statement p { color: #2A1E38; }
+section.statement .eyebrow { color: #4A2E6E; }
+section.statement .tip { background: #D9BDF3; border-radius: 16px; padding: 24px 30px; display: flex; flex-direction: column; gap: 8px; }
+section.statement .tip h3 { color: #1A1224; font-size: 32px; }
+section.statement .tip p { font-size: 24px; }
+.check { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 48px; }
+.check p { font-size: 24px; line-height: 1.35; }
+.check .ok { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; }
+
+.req td { font-size: 24px; line-height: 1.35; padding: 14px 18px; }
+.req td:first-child { color: var(--light); width: 36%; }
+.req td:nth-child(2) { font-family: 'JetBrains Mono', 'Courier New', monospace; color: var(--amber); width: 34%; }
+.req td:nth-child(3) { width: 30%; }
+.reqbox { background: var(--panel); border-left: 6px solid var(--amber); border-radius: 12px; padding: 18px 28px; }
+.reqbox p { font-size: 26px; color: var(--light); }
+</style></head><body><section id="cover" style="justify-content:center;gap:40px">
+<p class="eyebrow rise">Proyecto II · Parcial II · Guía en slides</p>
+<h1 class="cover-title rise d1">Fazbear Flow</h1>
+<p class="cover-sub rise d2">Dónde está cada cosa en el código, qué hace y qué tema de programación usa. Avanza con las flechas: en varias slides las respuestas aparecen con cada clic.</p>
+<div class="row rise d3" style="flex:0;gap:16px">
+<span class="pill" style="flex:0 0 auto">Java + libGDX</span>
+<span class="pill" style="flex:0 0 auto">Herencia</span>
+<span class="pill" style="flex:0 0 auto">Recursividad</span>
+<span class="pill" style="flex:0 0 auto">Pilas y colas</span>
+<span class="pill" style="flex:0 0 auto">Hilos</span>
+<span class="pill" style="flex:0 0 auto">Archivos binarios</span>
+</div>
+<aside>Esta presentación acompaña la guía de estudio escrita. Úsala para ubicarte rápido: cada slide dice el archivo y la línea.</aside>
+</section>
+<section id="mapa" class="alt">
+<div class="head">
+<p class="eyebrow">El mapa del proyecto</p>
+<h2>8 paquetes, cada uno con un trabajo</h2>
+</div>
+<div class="grid4">
+<div class="card rise d1"><h3>game</h3><p class="where">game/</p><p class="desc">El juego en sí: tablero, reglas, solucionador y piezas que se dibujan.</p></div>
+<div class="card rise d1"><h3>levels</h3><p class="where">levels/</p><p class="desc">Las 5 noches. Cada una fija tamaño, tiempo, pistas y fallos.</p></div>
+<div class="card rise d2"><h3>screens</h3><p class="where">screens/</p><p class="desc">Las pantallas: login, menú, mapa, juego, ajustes, estadísticas.</p></div>
+<div class="card rise d2"><h3>structures</h3><p class="where">structures/</p><p class="desc">Pila y colas propias: LinkedStack, LinkedQueue, SyncQueue.</p></div>
+<div class="card amber rise d3"><h3>threads</h3><p class="where">threads/</p><p class="desc">Hilos de temporizador, lógica y autoguardado.</p></div>
+<div class="card amber rise d3"><h3>data</h3><p class="where">data/</p><p class="desc">Usuarios, sesión y archivos binarios .dat.</p></div>
+<div class="card amber rise d4"><h3>audio · ui</h3><p class="where">audio/ · ui/</p><p class="desc">Hilo de audio con su cola y la cola de mensajes en pantalla.</p></div>
+<div class="card amber rise d4"><h3>core · desktop</h3><p class="where">core/ · desktop/</p><p class="desc">Idioma (I18n), recursos y el main que arranca todo.</p></div>
+</div>
+<p class="small">Ruta base: src/com/fazbearflow/</p>
+<aside>Si el profe pregunta “¿dónde está X?”, primero piensa en qué paquete cae: lógica → game, datos → data, hilos → threads, estructuras → structures.</aside>
+</section>
+<section id="recorrido">
+<div class="head">
+<p class="eyebrow">Cómo corre el programa</p>
+<h2>Del main a la partida, paso a paso</h2>
+</div>
+<div class="steps">
+<div class="step fragment visible"><span class="n">1</span><p><span class="hl">DesktopLauncher.main</span> abre la ventana de libGDX y crea <span class="hl">FazbearFlowGame</span>.</p></div>
+<div class="step fragment visible"><span class="n">2</span><p><span class="hl">FazbearFlowGame</span> carga recursos, arranca el <span class="hl2">AudioManager</span> (hilo de audio) y crea el <span class="hl">ScreenNavigator</span> (pila).</p></div>
+<div class="step fragment visible"><span class="n">3</span><p><span class="hl">TitleScreen → LoginScreen / RegisterScreen</span>: se valida contra los .dat del usuario.</p></div>
+<div class="step fragment visible"><span class="n">4</span><p>Al entrar: <span class="hl">game.login(s)</span> arranca el <span class="hl2">AutoSaveThread</span> (línea 59).</p></div>
+<div class="step fragment visible"><span class="n">5</span><p><span class="hl">MainMenuScreen → PlayMenuScreen → MapScreen</span>: el muñequito camina a la noche elegida.</p></div>
+<div class="step fragment visible"><span class="n">6</span><p><span class="hl">GameScreen</span> crea un <span class="hl">FlowGame</span> con el nivel de <span class="hl">LevelFactory.create</span>.</p></div>
+<div class="step fragment visible"><span class="n">7</span><p><span class="hl">FlowGame.start()</span> arranca el <span class="hl2">LogicThread</span> y el <span class="hl2">TimerThread</span>.</p></div>
+</div>
+<aside>Haz clic para ir revelando cada paso. Morado = clases, ámbar = hilos.</aside>
+</section>
+<section id="herencia" class="alt">
+<div class="head">
+<p class="eyebrow">7.1 Herencia y abstracción</p>
+<h2>4 clases abstractas, todas con hijas</h2>
+</div>
+<table>
+<tr><th>Clase abstracta</th><th>Dónde</th><th>Clases hijas (extends)</th></tr>
+<tr><td class="mono">AbstractPuzzleGame</td><td class="mono">game/ · línea 3</td><td>FlowGame (15)</td></tr>
+<tr><td class="mono">BaseLevel</td><td class="mono">levels/ · línea 9</td><td>Night1 … Night5 (línea 3 en cada archivo)</td></tr>
+<tr><td class="mono">BaseScreen</td><td class="mono">screens/ · línea 23</td><td>Title (10), Login (15), Register (16), MainMenu (13), PlayMenu (18), Map (16), Game (38), Settings (24), Stats (20)</td></tr>
+<tr><td class="mono">GameElement</td><td class="mono">game/elements/ · línea 5</td><td>CellTint (6), PipeSegment (6), WallSegment (6), HintMarker (7), AnimatronicNode (7)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “una clase base abstracta de juego (iniciar, actualizar, dibujar, verificar victoria), una base para los niveles de la que hereden los cinco, una base para las pantallas (mostrar, ocultar, liberar recursos) y una jerarquía para los elementos del juego… Mínimo dos jerarquías con tres o más clases hijas cada una”.</p>
+<p><span class="ok">Se cumple en:</span> las 4 filas de arriba. Hay 3 jerarquías con 3+ hijas (niveles 5, pantallas 9, elementos 5). El diagrama está en docs/diagrama_clases.svg.</p>
+<aside>Esto responde directamente a la crítica de “abstracta sin herencia”. Cada abstracta tiene al menos una clase que la extiende.</aside>
+</section>
+<section id="abstracta-code">
+<div class="head">
+<p class="eyebrow">7.1 · Cómo se ve en el código</p>
+<h2>La abstracta promete, la hija cumple</h2>
+</div>
+<div class="row">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="where">game/AbstractPuzzleGame.java</p>
+<p class="code"><span class="k">public abstract class</span> AbstractPuzzleGame {<br>&nbsp;&nbsp;<span class="k">protected volatile</span> State state; &nbsp;<span class="c">// 7</span><br>&nbsp;&nbsp;<span class="k">public abstract void</span> start(); &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 9</span><br>&nbsp;&nbsp;<span class="k">public abstract void</span> update(..); &nbsp;&nbsp;&nbsp;<span class="c">// 11</span><br>&nbsp;&nbsp;<span class="k">public abstract void</span> draw(..); &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 13</span><br>&nbsp;&nbsp;<span class="k">public abstract boolean</span> checkVictory();<br>&nbsp;&nbsp;<span class="k">public abstract void</span> setPaused(..);<br>&nbsp;&nbsp;<span class="k">public abstract void</span> stop();<br>}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="where">game/FlowGame.java</p>
+<p class="code"><span class="k">public class</span> FlowGame<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">extends</span> AbstractPuzzleGame { <span class="c">// 15</span><br><br>&nbsp;&nbsp;<span class="k">@Override</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 46</span><br>&nbsp;&nbsp;<span class="k">public void</span> start() {<br>&nbsp;&nbsp;&nbsp;&nbsp;logic.start(); &nbsp;timer.start();<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;<span class="k">@Override</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 78</span><br>&nbsp;&nbsp;<span class="k">public boolean</span> checkVictory() {..}<br>}</p>
+</div>
+</div>
+<div class="grid3">
+<p><span class="hl">abstract</span>: no se puede hacer <span class="hl2">new</span> de la clase; solo sirve de molde.</p>
+<p><span class="hl">extends</span>: la hija hereda campos como <span class="hl2">state</span> y está obligada a escribir cada método abstracto.</p>
+<p><span class="hl">@Override</span>: marca que el método reemplaza al de la clase padre. Si el nombre está mal, no compila.</p>
+</div>
+<aside>Los números en gris son las líneas reales del archivo. Lo mismo pasa con BaseLevel (Night1–5 implementan size, timeLimit, hints…) y BaseScreen (cada pantalla implementa background()).</aside>
+</section>
+<section id="polimorfismo" class="alt">
+<div class="head">
+<p class="eyebrow">7.1 · Polimorfismo</p>
+<h2>¿Dónde está el polimorfismo?</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1.1">
+<p class="where">game/FlowGame.java</p>
+<p class="code"><span class="c">// 301: lista del tipo de la CLASE BASE</span><br>List&lt;GameElement&gt; elements =<br>&nbsp;&nbsp;&nbsp;&nbsp;buildElements();<br><span class="c">// 302: cada objeto dice su capa</span><br>elements.sort((a, b) -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Integer.compare(a.layer(), b.layer()));<br><span class="c">// 303: la MISMA llamada para todos</span><br><span class="k">for</span> (GameElement e : elements)<br>&nbsp;&nbsp;&nbsp;&nbsp;e.draw(ctx);</p>
+</div>
+<div class="steps" style="flex:0.9">
+<div class="step fragment visible"><span class="n">1</span><p>buildElements (307) llena la lista con objetos de <span class="hl">5 clases hijas distintas</span>.</p></div>
+<div class="step fragment visible"><span class="n">2</span><p>La variable <span class="hl">e</span> es de tipo GameElement: el código no sabe qué clase real es.</p></div>
+<div class="step fragment visible"><span class="n">3</span><p>Al llamar <span class="hl2">e.draw(ctx)</span>, Java ejecuta el draw de la clase real del objeto.</p></div>
+<div class="step fragment visible"><span class="n">4</span><p>Así cada uno se dibuja distinto con <span class="hl">una sola línea</span>. Eso es polimorfismo.</p></div>
+</div>
+</div>
+<p class="lead"><span class="hl2">Lo que dice el PDF:</span> “se debe demostrar el uso de polimorfismo: el sistema debe tratar objetos distintos de la misma jerarquía a través de su clase base”. <span class="ok">Se cumple en:</span> FlowGame.java, método draw, líneas 301–303.</p>
+<aside>Definición corta para decir en voz alta: polimorfismo es cuando una variable del tipo de la clase padre guarda objetos de clases hijas, y al llamar un método se ejecuta la versión de la clase real. Aquí: GameElement e → e.draw(ctx).</aside>
+</section>
+<section id="polimorfismo-tabla">
+<div class="head">
+<p class="eyebrow">7.1 · Polimorfismo · todas en game/elements/</p>
+<h2>Las 5 hijas de GameElement, línea por línea</h2>
+</div>
+<table>
+<tr><th>Clase</th><th>extends en</th><th>layer()</th><th>draw()</th><th>Se crea en FlowGame</th><th>Qué dibuja</th></tr>
+<tr><td class="mono">CellTint</td><td>línea 6</td><td>15 → 0</td><td>18</td><td>314</td><td>Fondo de la celda del color del cable</td></tr>
+<tr><td class="mono">PipeSegment</td><td>línea 6</td><td>20 → 1 o 2</td><td>23</td><td>317–318</td><td>Tubo entre dos celdas: brillo (1) y relleno (2)</td></tr>
+<tr><td class="mono">HintMarker</td><td>línea 7</td><td>18 → 3</td><td>21</td><td>335</td><td>Contorno de la pista resaltada</td></tr>
+<tr><td class="mono">WallSegment</td><td>línea 6</td><td>17 → 3</td><td>20</td><td>325</td><td>Paredes de la Noche 4</td></tr>
+<tr><td class="mono">AnimatronicNode</td><td>línea 7</td><td>22 → 4</td><td>25</td><td>322</td><td>Cabeza del animatrónico en cada extremo</td></tr>
+</table>
+<p class="lead">Cada hija escribe <span class="hl">layer()</span> y <span class="hl">draw()</span> con @Override. El número menor se dibuja primero (abajo). En la base: layer abstracto (18), draw abstracto (20).</p>
+<p class="small">Otros ejemplos: game.setScreen recibe cualquier BaseScreen (ScreenNavigator 17); LevelFactory.create (8) devuelve un BaseLevel que por dentro es Night1–5.</p>
+<aside>Ejemplo para explicar: el AnimatronicNode tiene capa 4, así que se dibuja al final y queda encima del tubo (capa 2) y del fondo (capa 0).</aside>
+</section>
+<section id="recursion">
+<div class="head">
+<p class="eyebrow">7.2 Recursividad</p>
+<h2>6 funciones recursivas, cada una con su parada</h2>
+</div>
+<table>
+<tr><th>Función</th><th>Dónde (clase · línea)</th><th>Para qué</th><th>Condición de parada</th></tr>
+<tr><td class="mono">deleteRecursive</td><td class="mono">FileManager · 62</td><td>Borrar la carpeta de un usuario o un slot</td><td>No existe, o es archivo</td></tr>
+<tr><td class="mono">collectProfiles</td><td class="mono">FileManager · 73</td><td>Recorrer carpetas para el ranking</td><td>Es un archivo</td></tr>
+<tr><td class="mono">folderSize</td><td class="mono">FileManager · 93</td><td>Sumar el tamaño de una carpeta</td><td>Es un archivo: devuelve su tamaño</td></tr>
+<tr><td class="mono">dfs</td><td class="mono">Board · 176</td><td>Ver si una pareja está conectada</td><td>cell == target (177)</td></tr>
+<tr><td class="mono">solve</td><td class="mono">FlowSolver · 49</td><td>Buscar la solución con retroceso</td><td>Sin parejas (58) o sin movimientos (63)</td></tr>
+<tr><td class="mono">flood</td><td class="mono">FlowSolver · 138</td><td>Marcar zonas vacías conectadas</td><td>No quedan vecinos vacíos sin marcar</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “mínimo dos funciones recursivas con una condición de parada clara: una en la gestión de archivos y una en la lógica del juego”. Para Flow Free (7.5): “búsqueda de caminos con retroceso, o verificación recursiva de que una pareja está conectada”.</p>
+<p><span class="ok">Se cumple en:</span> 3 de archivos (FileManager) y 3 de lógica (Board, FlowSolver), incluidas las dos opciones de la tabla 7.5.</p>
+<aside>Toda recursión tiene: 1) una condición de parada, 2) una llamada a sí misma con un problema más pequeño (un hijo, un vecino, una celda más).</aside>
+</section>
+<section id="backtracking" class="alt">
+<div class="head">
+<p class="eyebrow">7.2 / 7.5 · Recursión en la lógica</p>
+<h2>Backtracking: probar, y si falla, deshacer</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1.15">
+<p class="where">game/FlowSolver.java · solve(depth), línea 49</p>
+<p class="code"><span class="k">private boolean</span> solve(<span class="k">int</span> depth) {<br>&nbsp;&nbsp;<span class="c">// elige la pareja con menos opciones</span><br>&nbsp;&nbsp;<span class="k">if</span> (best &lt; 0) <span class="k">return true</span>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 58</span><br>&nbsp;&nbsp;<span class="k">if</span> (bestMoves.isEmpty()) <span class="k">return false</span>;<br>&nbsp;&nbsp;<span class="k">for</span> (<span class="k">int</span> cell : bestMoves) {<br>&nbsp;&nbsp;&nbsp;&nbsp;grid[cell] = k; head[k] = cell; <span class="c">// probar</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">if</span> (prune() &amp;&amp; solve(depth + 1))<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">return true</span>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// sirvió</span><br>&nbsp;&nbsp;&nbsp;&nbsp;grid[cell] = -1; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 79–81</span><br>&nbsp;&nbsp;&nbsp;&nbsp;head[k] = prevHead; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// deshacer</span><br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;<span class="k">return false</span>;<br>}</p>
+</div>
+<div class="steps" style="flex:0.85">
+<div class="step fragment visible"><span class="n">1</span><p>Escoge la pareja con <span class="hl">menos caminos posibles</span> (falla rápido).</p></div>
+<div class="step fragment visible"><span class="n">2</span><p>Pinta una celda y se <span class="hl">llama a sí misma</span> con el tablero nuevo.</p></div>
+<div class="step fragment visible"><span class="n">3</span><p>Si esa rama no llega a nada, <span class="hl2">borra la celda</span> y prueba la siguiente.</p></div>
+<div class="step fragment visible"><span class="n">4</span><p><span class="hl">Paradas:</span> todas conectadas (true) o sin movimientos (false).</p></div>
+</div>
+</div>
+<p class="small">Se usa para las pistas de las Noches 2, 3 y 5. Las Noches 1 y 4 traen su solución diseñada.</p>
+<aside>Si preguntan “¿qué es backtracking?”: es recursión que prueba una opción, sigue, y si se mete en un callejón sin salida regresa y deshace el último paso para probar otra.</aside>
+</section>
+<section id="req73" class="alt">
+<div class="head">
+<p class="eyebrow">7.3 Pilas · LIFO, el último que entra sale primero</p>
+<h2>2 pilas, hechas con una pila propia</h2>
+</div>
+<table>
+<tr><th>Pila</th><th>Dónde (clase · línea)</th><th>Apila (push)</th><th>Desapila (pop)</th></tr>
+<tr><td class="mono">Navegación de pantallas</td><td class="mono">ScreenNavigator · 10</td><td>Al avanzar a una pantalla (14)</td><td>Al presionar ◀ regresar (21)</td></tr>
+<tr><td class="mono">Deshacer trazos</td><td class="mono">FlowGame · 23</td><td>Al soltar un trazo (147)</td><td>Al presionar DESHACER (180)</td></tr>
+<tr><td class="mono">LinkedStack (la pila)</td><td class="mono">structures/LinkedStack · 6</td><td>push (22)</td><td>pop (28), peek (36)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “pila de navegación de pantallas: cada vez que el usuario avanza a una pantalla, esta se apila; al presionar regresar, se desapila y se muestra la anterior. Pila de acciones del jugador… para poder deshacer”. Para Flow Free (7.5): “deshacer el último trazo de camino”.</p>
+<p><span class="ok">Se cumple en:</span> ScreenNavigator (pantallas) y FlowGame.undo (deshacer), las dos usando LinkedStack.</p>
+<aside>La siguiente slide muestra el código de LinkedStack.</aside>
+</section>
+<section id="pilas">
+<div class="head">
+<p class="eyebrow">7.3 Pilas · LIFO, el último que entra sale primero</p>
+<h2>Una pila propia, usada dos veces</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="where">structures/LinkedStack.java</p>
+<p class="code"><span class="k">private</span> Node&lt;T&gt; top;<br><br><span class="k">void</span> push(T v) { &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 22</span><br>&nbsp;&nbsp;top = <span class="k">new</span> Node&lt;&gt;(v, top);<br>&nbsp;&nbsp;size++;<br>&nbsp;&nbsp;<span class="k">if</span> (limit &gt; 0 &amp;&amp; size &gt; limit)<br>&nbsp;&nbsp;&nbsp;&nbsp;dropBottom(); &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 44</span><br>}<br>T pop() { &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 28</span><br>&nbsp;&nbsp;T v = top.value;<br>&nbsp;&nbsp;top = top.next; size--;<br>&nbsp;&nbsp;<span class="k">return</span> v;<br>}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="card"><h3>Navegación de pantallas</h3><p class="where">ScreenNavigator · pila 10</p><p class="desc"><span class="hl2">push</span> (14) al avanzar a una pantalla. <span class="hl2">pop</span> (21) al presionar ◀: vuelve a la anterior y libera la vieja con dispose(). <span class="hl2">reset</span> (39) vacía todo al iniciar sesión.</p></div>
+<div class="card amber"><h3>Deshacer trazos</h3><p class="where">FlowGame · undo 23 (límite 60)</p><p class="desc">Al soltar el trazo, <span class="hl2">push</span> (147) guarda una copia del tablero. DESHACER hace <span class="hl2">pop</span> (180) y la restaura. Reiniciar hace clear (189).</p></div>
+</div>
+</div>
+<aside>La pila es una lista enlazada de nodos: cada nodo apunta al de abajo. El límite de 60 evita usar memoria sin fin: dropBottom quita el más viejo.</aside>
+</section>
+<section id="req74">
+<div class="head">
+<p class="eyebrow">7.4 Colas · FIFO, el primero que entra sale primero</p>
+<h2>3 colas, el PDF pide mínimo 2</h2>
+</div>
+<table>
+<tr><th>Cola</th><th>Dónde (clase · línea)</th><th>Quién encola</th><th>Quién la procesa</th></tr>
+<tr><td class="mono">Eventos del juego</td><td class="mono">FlowGame · 22</td><td>post (94): toques, arrastres, deshacer, pista</td><td>LogicThread: take (25) → handle (96)</td></tr>
+<tr><td class="mono">Efectos de sonido</td><td class="mono">AudioManager · 22</td><td>play (43)</td><td>AudioThread: run (73)</td></tr>
+<tr><td class="mono">Mensajes en pantalla</td><td class="mono">ui/MessageQueue · 15</td><td>push (20)</td><td>render (24), 2,4 s cada uno</td></tr>
+<tr><td class="mono">LinkedQueue / SyncQueue</td><td class="mono">structures/</td><td>enqueue (14) / put (8)</td><td>dequeue (21) / take (14)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “cola de eventos del juego… procesados en orden por otro hilo; cola de efectos de sonido… sin bloquear el juego; cola de mensajes en pantalla… uno tras otro. Mínimo dos de estas tres colas”. Para Flow Free (7.5): “eventos de trazo del jugador procesados por el hilo de lógica”.</p>
+<p><span class="ok">Se cumple en:</span> las tres colas, hechas con LinkedQueue y SyncQueue propias.</p>
+<aside>La siguiente slide muestra el código de SyncQueue.</aside>
+</section>
+<section id="colas" class="alt">
+<div class="head">
+<p class="eyebrow">7.4 Colas · FIFO, el primero que entra sale primero</p>
+<h2>Tres colas, el PDF pide dos</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="where">structures/SyncQueue.java (envuelve LinkedQueue)</p>
+<p class="code"><span class="k">synchronized void</span> put(T v) { &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 8</span><br>&nbsp;&nbsp;queue.enqueue(v);<br>&nbsp;&nbsp;notifyAll(); &nbsp;&nbsp;<span class="c">// despierta al hilo</span><br>}<br><span class="k">synchronized</span> T take() { &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// 14</span><br>&nbsp;&nbsp;<span class="k">while</span> (queue.isEmpty() &amp;&amp; !closed)<br>&nbsp;&nbsp;&nbsp;&nbsp;wait(); &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">// duerme sin gastar CPU</span><br>&nbsp;&nbsp;<span class="k">return</span> queue.dequeue();<br>}</p>
+<p class="small">LinkedQueue: enqueue (14) agrega al final, dequeue (21) saca del frente.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h3>Eventos del juego</h3><p class="where">FlowGame · events 22</p><p class="desc">Toques, arrastres, deshacer, pista. Los procesa el LogicThread.</p></div>
+<div class="card"><h3>Efectos de sonido</h3><p class="where">AudioManager · queue 22</p><p class="desc">play() (43) solo encola; el AudioThread los suena.</p></div>
+<div class="card amber"><h3>Mensajes en pantalla</h3><p class="where">ui/MessageQueue · 15</p><p class="desc">Avisos uno tras otro, 2,4 s cada uno.</p></div>
+</div>
+</div>
+<aside>Extra: el muñequito del mapa también sigue una cola de puntos (MapScreen, queueRoute 113 / updateWalker 125).</aside>
+</section>
+<section id="hilos">
+<div class="head">
+<p class="eyebrow">7.6 Hilos · el PDF pide mínimo 3</p>
+<h2>4 hilos además del principal</h2>
+</div>
+<table>
+<tr><th>Hilo</th><th>Dónde</th><th>Qué hace</th><th>Cómo se detiene</th></tr>
+<tr><td class="mono">TimerThread</td><td class="mono">threads/ · run 25</td><td>Cada 50 ms suma el tiempo; avisa onTick y onTimeUp.</td><td>shutdown (69): running = false + interrupt</td></tr>
+<tr><td class="mono">LogicThread</td><td class="mono">threads/ · run 22</td><td>Saca eventos con take() (25) y llama a FlowGame.handle.</td><td>shutdown (36): manda STOP y cierra la cola</td></tr>
+<tr><td class="mono">AudioThread</td><td class="mono">AudioManager · 38, run 73</td><td>Saca sonidos de su cola y hace los fundidos de música.</td><td>dispose (164)</td></tr>
+<tr><td class="mono">AutoSaveThread</td><td class="mono">threads/ · clase 5</td><td>Cada cierto tiempo guarda la sesión si hubo cambios.</td><td>shutdown (39): guarda por última vez y join</td></tr>
+</table>
+<p class="lead">El <span class="hl">hilo principal</span> de libGDX es el único que dibuja. Los demás le piden cosas con <span class="hl2">Gdx.app.postRunnable</span>.</p>
+<aside>Los cuatro hilos se crean con setDaemon(true), así que nunca impiden que el programa se cierre. Además todos tienen un shutdown explícito.</aside>
+</section>
+<section id="toque" class="alt">
+<div class="head">
+<p class="eyebrow">Todo junto · haz clic para seguir el recorrido</p>
+<h2>¿Qué pasa cuando arrastras un cable?</h2>
+</div>
+<div class="steps">
+<div class="step fragment visible"><span class="n">1</span><p><span class="hl2">Hilo principal</span> · GameScreen detecta el arrastre y llama <span class="hl">flow.post(DRAG)</span> (líneas 233–256).</p></div>
+<div class="step fragment visible"><span class="n">2</span><p><span class="hl">SyncQueue.put</span> encola el evento y hace notifyAll(): <span class="hl">cola de eventos</span>.</p></div>
+<div class="step fragment visible"><span class="n">3</span><p><span class="hl2">LogicThread</span> despierta en take() y llama <span class="hl">FlowGame.handle</span> (96) → switch (98) → <span class="hl">onDrag</span> (118).</p></div>
+<div class="step fragment visible"><span class="n">4</span><p><span class="hl">board.extend</span> responde: CONNECTED, CUT, MISTAKE o nada. Antes, onDown guardó la copia para la <span class="hl">pila undo</span>.</p></div>
+<div class="step fragment visible"><span class="n">5</span><p>Si es MISTAKE: suma un fallo, pausa el <span class="hl2">TimerThread</span> y avisa al listener.</p></div>
+<div class="step fragment visible"><span class="n">6</span><p>El listener usa <span class="hl">Gdx.app.postRunnable</span> (GameScreen 303) para volver al <span class="hl2">hilo principal</span>.</p></div>
+<div class="step fragment visible"><span class="n">7</span><p>El hilo principal lanza el jumpscare y <span class="hl">audio.play</span> encola el sonido en el <span class="hl2">AudioThread</span>.</p></div>
+</div>
+<aside>Este recorrido es la mejor forma de explicar todo el proyecto en un minuto: toca cola, hilos, sincronización, pila y polimorfismo.</aside>
+</section>
+<section id="req76" class="alt">
+<div class="head">
+<p class="eyebrow">7.6 Hilos · condiciones obligatorias</p>
+<h2>Las 3 condiciones de los hilos</h2>
+</div>
+<table>
+<tr><th>Condición</th><th>Dónde (clase · línea)</th><th>Cómo</th></tr>
+<tr><td class="mono">Datos compartidos</td><td class="mono">SyncQueue · FlowGame 254, 274 · AbstractPuzzleGame 7</td><td>synchronized (un hilo a la vez) y volatile state</td></tr>
+<tr><td class="mono">Dibujo en el principal</td><td class="mono">GameScreen 303 · AudioManager 94 · ScreenNavigator</td><td>Gdx.app.postRunnable</td></tr>
+<tr><td class="mono">Pausar</td><td class="mono">GameScreen.pause 206</td><td>timer.setPaused(true)</td></tr>
+<tr><td class="mono">Cambiar de nivel</td><td class="mono">GameScreen 162, 448, 517, 869</td><td>flow.stop(): Logic y Timer</td></tr>
+<tr><td class="mono">Cerrar sesión / salir</td><td class="mono">FazbearFlowGame 75, 83</td><td>logout y dispose</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “sincronización correcta en los datos compartidos; lo que se dibuja, desde el hilo principal; los hilos deben pausarse y detenerse en orden al pausar, cambiar de nivel, cerrar sesión o salir”.</p>
+<p><span class="ok">Se cumple en:</span> las 5 filas de arriba; no quedan hilos activos sin control.</p>
+<aside>Si preguntan qué pasaría sin synchronized: dos hilos podrían cambiar el tablero o el puntaje al mismo tiempo y dejarlo inconsistente (condición de carrera).</aside>
+</section>
+<section id="req77">
+<div class="head">
+<p class="eyebrow">7.7 Archivos binarios</p>
+<h2>Todo se guarda en archivos .dat</h2>
+</div>
+<table>
+<tr><th>Qué</th><th>Dónde (clase · línea)</th><th>Cómo</th></tr>
+<tr><td class="mono">Guardar</td><td class="mono">FileManager.write · 31</td><td>ObjectOutputStream a un .tmp y luego lo mueve encima del real</td></tr>
+<tr><td class="mono">Leer</td><td class="mono">FileManager.read · 51</td><td>ObjectInputStream; si falla devuelve null</td></tr>
+<tr><td class="mono">Clases que se guardan</td><td class="mono">data/ · implements Serializable</td><td>UserProfile, UserPreferences, UserStats, SaveSlot, HistoryEntry</td></tr>
+<tr><td class="mono">Archivo dañado o faltante</td><td class="mono">UserManager 52, 89, 91 · Session 22</td><td>Avisa CORRUPT, recrea prefs/stats, deja vacío el slot roto</td></tr>
+<tr><td class="mono">Sobrevive al cierre</td><td class="mono">AutoSaveThread · logout 75 · dispose 83</td><td>Guarda cada cierto tiempo y una vez más al salir</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “toda la información de la sección 6 se guarda y recupera desde archivos binarios. El progreso, las preferencias y las partidas deben sobrevivir al cierre. Se debe contemplar el caso en que un archivo no exista o esté dañado”.</p>
+<p><span class="ok">Se cumple en:</span> FileManager para todo; los casos de error en UserManager y Session.</p>
+<aside>La siguiente slide muestra la carpeta de cada usuario.</aside>
+</section>
+<section id="archivos" class="alt">
+<div class="head">
+<p class="eyebrow">7.7 Archivos binarios</p>
+<h2>Todo se guarda en .dat con serialización</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;flex:0.9">
+<p class="where">Carpeta de cada usuario</p>
+<p class="code">users/&lt;usuario&gt;/<br>&nbsp;&nbsp;profile.dat &nbsp;&nbsp;<span class="c">UserProfile</span><br>&nbsp;&nbsp;prefs.dat &nbsp;&nbsp;&nbsp;&nbsp;<span class="c">UserPreferences</span><br>&nbsp;&nbsp;stats.dat &nbsp;&nbsp;&nbsp;&nbsp;<span class="c">UserStats</span><br>&nbsp;&nbsp;slots/<br>&nbsp;&nbsp;&nbsp;&nbsp;slot1.dat &nbsp;&nbsp;<span class="c">SaveSlot</span><br>&nbsp;&nbsp;&nbsp;&nbsp;slot2.dat …</p>
+<p>Cada clase <span class="hl">implements Serializable</span>, así Java la convierte a bytes con <span class="hl2">ObjectOutputStream</span>.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;flex:1.1">
+<div class="card"><h3>Guardar · FileManager.write (31)</h3><p class="desc">Escribe primero a un archivo <span class="hl2">.tmp</span> y luego lo mueve encima del real. Si el programa se cae a mitad, el archivo viejo queda sano.</p></div>
+<div class="card"><h3>Leer · FileManager.read (51)</h3><p class="desc">Si el archivo no existe o está dañado, atrapa la excepción y devuelve <span class="hl2">null</span> en vez de cerrarse.</p></div>
+<div class="card green"><h3>Archivo dañado o faltante</h3><p class="desc">checkLogin devuelve <span class="ok">CORRUPT</span> (UserManager 52). openSession recrea prefs y stats si faltan (89, 91). loadSlots deja vacío un slot roto (Session 22).</p></div>
+</div>
+</div>
+<aside>“Sobrevive al cierre”: el AutoSaveThread guarda periódicamente y en logout/dispose se hace un guardado final.</aside>
+</section>
+<section id="noches">
+<div class="head">
+<p class="eyebrow">Los 5 niveles · levels/Night1 … Night5 extienden BaseLevel</p>
+<h2>Cada noche es más difícil</h2>
+</div>
+<table>
+<tr><th>Noche</th><th>Tablero</th><th>Tiempo</th><th>Pistas</th><th>Fallos</th><th>Lo especial</th></tr>
+<tr><td class="mono">Night1</td><td>5 × 5</td><td>sin límite</td><td>ilimitadas</td><td>ilimitados</td><td>Solución diseñada · Puppet: modo BUTTON</td></tr>
+<tr><td class="mono">Night2</td><td>6 × 6</td><td>3:00</td><td>3</td><td>3</td><td>Solución con FlowSolver · Puppet: modo BOX</td></tr>
+<tr><td class="mono">Night3</td><td>7 × 7</td><td>2:00</td><td>1</td><td>2</td><td>Pista solo resalta el camino (5 s)</td></tr>
+<tr><td class="mono">Night4</td><td>8 × 8</td><td>1:30</td><td>1</td><td>1</td><td>Paredes · no exige llenar todo el tablero</td></tr>
+<tr><td class="mono">Night5</td><td>9 × 9</td><td>1:00</td><td>0</td><td>0</td><td>Un error y pierdes</td></tr>
+</table>
+<p class="lead">Los métodos abstractos de <span class="hl">BaseLevel</span> (líneas 54–62) son size(), timeLimit(), hints(), allowedFails()… Cada noche los devuelve con sus números. <span class="hl2">LevelFactory.create</span> (8) elige la clase.</p>
+<aside>Ejemplo de herencia aplicada: GameScreen no sabe qué noche es; solo llama level.timeLimit() y cada hija responde distinto.</aside>
+</section>
+<section id="extras" class="alt">
+<div class="head">
+<p class="eyebrow">Lo que se añadió además de lo obligatorio</p>
+<h2>Los extras y dónde viven</h2>
+</div>
+<div class="grid3">
+<div class="card rise d1"><h3>Jumpscares al azar</h3><p class="where">GameScreen · startJumpscare 347</p><p class="desc"><span class="hl2">MathUtils.random</span> elige un video de la noche (351) o una imagen (356) y uno de dos sonidos (365).</p></div>
+<div class="card rise d1"><h3>Puppet que sube</h3><p class="where">PuppetPopup · show 21, draw 54</p><p class="desc">progress (34) va de 0 a 1 y la figura sube desde abajo (61).</p></div>
+<div class="card rise d2"><h3>Muñequito del mapa</h3><p class="where">MapScreen · queueRoute 113</p><p class="desc">Encola los puntos de la ruta (ROUTES 28) y updateWalker (125) avanza a WALK_SPEED.</p></div>
+<div class="card amber rise d2"><h3>Idioma ES / EN</h3><p class="where">core/I18n · t 187</p><p class="desc">p (13) registra cada frase en dos idiomas; setLanguage (181) cambia todo el juego.</p></div>
+<div class="card amber rise d3"><h3>Tablet con efecto CRT</h3><p class="where">MainMenuScreen · 85–94</p><p class="desc">Líneas cada 4 px y una franja que baja con el tiempo. En el juego: drawStatic (713).</p></div>
+<div class="card amber rise d3"><h3>Botones sobre la imagen</h3><p class="where">core/Ui · hotspot 186</p><p class="desc">Botón invisible encima del dibujo del fondo, con el texto pintado encima (pillText).</p></div>
+</div>
+<aside>Ninguno de estos extras sustituye un requisito: todos se suman. Si preguntan por lo aleatorio, la respuesta es MathUtils.random de libGDX.</aside>
+</section>
+<section id="checklist">
+<div class="head">
+<p class="eyebrow">Revisión estricta contra el PDF</p>
+<h2>Los 20 puntos obligatorios se cumplen</h2>
+</div>
+<div class="check">
+<p><span class="ok">CUMPLE</span> 7.1 Base abstracta de juego → AbstractPuzzleGame</p>
+<p><span class="ok">CUMPLE</span> 7.3 Pila de pantallas → ScreenNavigator</p>
+<p><span class="ok">CUMPLE</span> 7.1 Base de niveles + 5 hijas → BaseLevel</p>
+<p><span class="ok">CUMPLE</span> 7.3 Pila de deshacer → FlowGame.undo</p>
+<p><span class="ok">CUMPLE</span> 7.1 Base de pantallas (show, hide, dispose)</p>
+<p><span class="ok">CUMPLE</span> 7.4 Cola de eventos → LogicThread</p>
+<p><span class="ok">CUMPLE</span> 7.1 Jerarquía de elementos → GameElement</p>
+<p><span class="ok">CUMPLE</span> 7.4 Cola de sonidos → AudioManager</p>
+<p><span class="ok">CUMPLE</span> 7.1 Polimorfismo → e.draw(ctx)</p>
+<p><span class="ok">CUMPLE</span> 7.4 Cola de mensajes → MessageQueue</p>
+<p><span class="ok">CUMPLE</span> 7.1 Dos jerarquías con 3+ hijas</p>
+<p><span class="ok">CUMPLE</span> 7.6 Tres hilos o más (hay 4)</p>
+<p><span class="ok">CUMPLE</span> 7.1 Diagrama → docs/diagrama_clases.svg</p>
+<p><span class="ok">CUMPLE</span> 7.6 Sincronización de datos compartidos</p>
+<p><span class="ok">CUMPLE</span> 7.2 Recursión en archivos → FileManager</p>
+<p><span class="ok">CUMPLE</span> 7.6 Dibujo solo en el hilo principal</p>
+<p><span class="ok">CUMPLE</span> 7.2 Recursión en la lógica → dfs, solve</p>
+<p><span class="ok">CUMPLE</span> 7.6 Pausar y detener hilos en orden</p>
+<p><span class="ok">CUMPLE</span> 7.7 Todo en binario, sobrevive al cierre</p>
+<p><span class="ok">CUMPLE</span> 7.7 Archivo faltante o dañado</p>
+</div>
+<p class="small">Único arreglo hecho en la revisión: FlowGame.update() (línea 74) estaba vacío; ahora quita la pista resaltada cuando vence.</p>
+<aside>Esta lista sale de leer el PDF palabra por palabra. Cada fila apunta a la slide que lo explica.</aside>
+</section>
+<section id="preguntas1" class="alt">
+<div class="head">
+<p class="eyebrow">Practica · piensa la respuesta y haz clic para verla</p>
+<h2>Preguntas que puede hacer el docente (1/2)</h2>
+</div>
+<div class="qa"><p class="q">¿Dónde está la clase abstracta del juego y quién hereda de ella?</p><p class="a fragment visible">AbstractPuzzleGame (game/, línea 3). FlowGame la extiende e implementa start, update, draw, checkVictory, setPaused y stop con @Override.</p></div>
+<div class="qa"><p class="q">¿Dónde hay recursión y cuál es la condición de parada?</p><p class="a fragment visible">Board.dfs (176) para cuando cell == target. FileManager.deleteRecursive (62) para cuando no existe o es archivo; borra los hijos antes que la carpeta.</p></div>
+<div class="qa"><p class="q">¿Cómo funciona el botón de deshacer?</p><p class="a fragment visible">Pila LinkedStack undo (FlowGame 23). Al soltar un trazo, push de una copia del tablero (147). DESHACER hace pop (180) y board.restore.</p></div>
+<div class="qa"><p class="q">¿Por qué hicieron su propia pila y cola?</p><p class="a fragment visible">Para mostrar cómo funcionan: nodos enlazados (top, next). SyncQueue además añade synchronized y wait/notifyAll para que varios hilos la usen seguros.</p></div>
+<aside>Practica en voz alta: responde antes de hacer clic.</aside>
+</section>
+<section id="preguntas2" class="alt">
+<div class="head">
+<p class="eyebrow">Practica · piensa la respuesta y haz clic para verla</p>
+<h2>Preguntas que puede hacer el docente (2/2)</h2>
+</div>
+<div class="qa"><p class="q">¿Cuántos hilos hay y cómo se detienen?</p><p class="a fragment visible">Timer, Logic, Audio y AutoSave, más el principal. Cada uno tiene shutdown; flow.stop() al salir del nivel, logout al cerrar sesión y dispose al salir.</p></div>
+<div class="qa"><p class="q">¿Qué pasa si un hilo secundario necesita cambiar la pantalla?</p><p class="a fragment visible">No dibuja directo: usa Gdx.app.postRunnable y ese código corre en el hilo principal (GameScreen 303).</p></div>
+<div class="qa"><p class="q">¿Qué pasa si borro o daño un archivo .dat?</p><p class="a fragment visible">FileManager.read atrapa la excepción y devuelve null. El login avisa “archivo dañado” y prefs/stats se recrean con valores por defecto.</p></div>
+<div class="qa"><p class="q">¿Dónde están el jugador, los obstáculos y los recolectables?</p><p class="a fragment visible">En Flow Free no hay recolectables. GameElement cubre los equivalentes: nodos de cada pareja (AnimatronicNode), obstáculos (WallSegment) y marcas de pista (HintMarker).</p></div>
+<aside>La última pregunta es la más probable de un docente estricto. Responde con seguridad: el PDF dice “etc.”, la jerarquía se adapta al juego.</aside>
+</section>
+<section id="tips" class="statement">
+<div class="head">
+<p class="eyebrow">Para el día de la revisión</p>
+<h2>Explica con el recorrido de un toque</h2>
+</div>
+<div class="grid2">
+<div class="tip"><h3>Di clase, archivo y línea</h3><p>“Está en FlowGame, paquete game, línea 147”. Suena a que lo conoces.</p></div>
+<div class="tip"><h3>Usa el vocabulario</h3><p>abstract, extends, @Override, caso base, LIFO, FIFO, synchronized, postRunnable.</p></div>
+<div class="tip"><h3>Ten abierto el diagrama</h3><p>docs/diagrama_clases.svg muestra las 4 jerarquías de un vistazo.</p></div>
+<div class="tip"><h3>Si olvidas la línea</h3><p>Busca el método con Ctrl+F en NetBeans y nombra el método en voz alta.</p></div>
+</div>
+<aside>Cierra con: “toda la lógica corre en hilos separados que se comunican por colas sincronizadas, y la pantalla solo se toca desde el hilo principal”.</aside>
+</section>
+<script>document.querySelectorAll(".fragment").forEach(e=>e.classList.add("visible"))</script></body></html>

@@ -1,0 +1,12 @@
+<section id="sincronizacion">
+<div class="head">
+<p class="eyebrow">7.6 · Las 3 condiciones obligatorias</p>
+<h2>Sincronizar, dibujar en el principal, parar en orden</h2>
+</div>
+<div class="grid3">
+<div class="card rise d1"><h3>1 · Datos compartidos</h3><p class="desc"><span class="hl">synchronized</span> en los métodos de FlowGame (puntaje, vidas, pistas), SyncQueue y TimerThread: solo un hilo entra a la vez.</p><p class="desc"><span class="hl">volatile</span> en state (AbstractPuzzleGame 7) y remaining: todos los hilos ven el valor nuevo.</p><p class="desc"><span class="hl">wait / notifyAll</span>: un hilo duerme hasta que otro le avisa.</p></div>
+<div class="card amber rise d2"><h3>2 · Dibujo en el hilo principal</h3><p class="desc">Ningún hilo secundario toca la pantalla. Usan <span class="hl2">Gdx.app.postRunnable</span>:</p><p class="where">GameScreen 303</p><p class="where">AudioManager 94</p><p class="where">ScreenNavigator push / pop</p><p class="desc">El código se ejecuta en el siguiente cuadro, dentro del hilo de libGDX.</p></div>
+<div class="card green rise d3"><h3>3 · Pausar y detener</h3><p class="desc"><span class="ok">Pausa:</span> GameScreen.pause (206) → timer.setPaused.</p><p class="desc"><span class="ok">Cambiar nivel / salir:</span> flow.stop() en GameScreen 162, 448, 517, 869.</p><p class="desc"><span class="ok">Cerrar sesión:</span> logout (75) para el autoguardado.</p><p class="desc"><span class="ok">Salir:</span> dispose (83) cierra todo.</p></div>
+</div>
+<aside>Si el profe pregunta qué pasaría sin synchronized: dos hilos podrían modificar el tablero o el puntaje al mismo tiempo y dejarlo en un estado inconsistente (condición de carrera).</aside>
+</section>

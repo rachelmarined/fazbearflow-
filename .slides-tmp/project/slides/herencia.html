@@ -1,0 +1,16 @@
+<section id="herencia" class="alt">
+<div class="head">
+<p class="eyebrow">7.1 Herencia y abstracción</p>
+<h2>4 clases abstractas, todas con hijas</h2>
+</div>
+<table>
+<tr><th>Clase abstracta</th><th>Dónde</th><th>Clases hijas (extends)</th></tr>
+<tr><td class="mono">AbstractPuzzleGame</td><td class="mono">game/ · línea 3</td><td>FlowGame (15)</td></tr>
+<tr><td class="mono">BaseLevel</td><td class="mono">levels/ · línea 9</td><td>Night1 … Night5 (línea 3 en cada archivo)</td></tr>
+<tr><td class="mono">BaseScreen</td><td class="mono">screens/ · línea 23</td><td>Title (10), Login (15), Register (16), MainMenu (13), PlayMenu (18), Map (16), Game (38), Settings (24), Stats (20)</td></tr>
+<tr><td class="mono">GameElement</td><td class="mono">elements/ · línea 5</td><td>CellTint (6), PipeSegment (6), WallSegment (6), HintMarker (7), AnimatronicNode (7)</td></tr>
+</table>
+<p><span class="hl2">Lo que dice el PDF:</span> “una clase base abstracta de juego (iniciar, actualizar, dibujar, verificar victoria), una base para los niveles de la que hereden los cinco, una base para las pantallas (mostrar, ocultar, liberar recursos) y una jerarquía para los elementos del juego… Mínimo dos jerarquías con tres o más clases hijas cada una”.</p>
+<p><span class="ok">Se cumple en:</span> las 4 filas de arriba. Hay 3 jerarquías con 3+ hijas (niveles 5, pantallas 9, elementos 5). El diagrama está en docs/diagrama_clases.svg.</p>
+<aside>Esto responde directamente a la crítica de “abstracta sin herencia”. Cada abstracta tiene al menos una clase que la extiende.</aside>
+</section>

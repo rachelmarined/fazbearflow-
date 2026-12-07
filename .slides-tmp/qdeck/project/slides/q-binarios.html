@@ -1,0 +1,23 @@
+<section id="q-binarios" class="q">
+<p class="eyebrow">Pregunta 15 · Archivos binarios</p>
+<h2>“Enséñeme dónde guarda y recupera la información con archivos binarios.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">data › FileManager</p>
+<div class="ref"><p class="ln">25–29</p><p class="what">profile.dat · prefs.dat · stats.dat · slots</p></div>
+<div class="ref"><p class="ln">31</p><p class="what">write(): guarda</p></div>
+<div class="ref"><p class="ln">35 · 36</p><p class="what">ObjectOutputStream · writeObject()</p></div>
+<div class="ref"><p class="ln">51</p><p class="what">read(): recupera</p></div>
+<div class="ref"><p class="ln">53 · 54</p><p class="what">ObjectInputStream · readObject()</p></div>
+<p class="cls">data · implements Serializable (línea 5)</p>
+<div class="ref"><p class="ln">·</p><p class="what">UserProfile · UserPreferences · SaveSlot · HistoryEntry</p></div>
+<div class="ref"><p class="ln">7</p><p class="what">UserStats</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">Todo se guarda en el paquete data, clase FileManager. Cada usuario tiene sus archivos .dat, definidos de la línea 25 a la 29. Para guardar uso write, en la 31, con ObjectOutputStream y writeObject. Para recuperar uso read, en la 51, con ObjectInputStream y readObject. Las clases que se guardan implementan Serializable. Lo usé porque guarda el objeto completo de una vez y no se puede editar a mano como un .txt.</p>
+</div>
+</div>
+<aside>Extra: escribe primero en un .tmp (34) y luego lo reemplaza (43). Si se va la luz a media escritura, el archivo bueno no se daña.</aside>
+</section>

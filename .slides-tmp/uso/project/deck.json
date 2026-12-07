@@ -1,0 +1,37 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T11:54:55Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "En qué lo uso — Fazbear Flow",
+ "size": "4:3",
+ "order": [
+  "resumen"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Por qué lo usé",
+   "start": "resumen"
+  }
+ },
+ "cover": "resumen",
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

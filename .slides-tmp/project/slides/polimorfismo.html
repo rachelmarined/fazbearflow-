@@ -1,0 +1,20 @@
+<section id="polimorfismo" class="alt">
+<div class="head">
+<p class="eyebrow">7.1 · Polimorfismo</p>
+<h2>¿Dónde está el polimorfismo?</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1.1">
+<p class="where">game/FlowGame.java</p>
+<p class="code"><span class="c">// 301: lista del tipo de la CLASE BASE</span><br>List&lt;GameElement&gt; elements =<br>&nbsp;&nbsp;&nbsp;&nbsp;buildElements();<br><span class="c">// 302: cada objeto dice su capa</span><br>elements.sort((a, b) -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Integer.compare(a.layer(), b.layer()));<br><span class="c">// 303: la MISMA llamada para todos</span><br><span class="k">for</span> (GameElement e : elements)<br>&nbsp;&nbsp;&nbsp;&nbsp;e.draw(ctx);</p>
+</div>
+<div class="steps" style="flex:0.9">
+<div class="step fragment"><span class="n">1</span><p>buildElements (307) llena la lista con objetos de <span class="hl">5 clases hijas distintas</span>.</p></div>
+<div class="step fragment"><span class="n">2</span><p>La variable <span class="hl">e</span> es de tipo GameElement: el código no sabe qué clase real es.</p></div>
+<div class="step fragment"><span class="n">3</span><p>Al llamar <span class="hl2">e.draw(ctx)</span>, Java ejecuta el draw de la clase real del objeto.</p></div>
+<div class="step fragment"><span class="n">4</span><p>Así cada uno se dibuja distinto con <span class="hl">una sola línea</span>. Eso es polimorfismo.</p></div>
+</div>
+</div>
+<p class="lead"><span class="hl2">Lo que dice el PDF:</span> “se debe demostrar el uso de polimorfismo: el sistema debe tratar objetos distintos de la misma jerarquía a través de su clase base”. <span class="ok">Se cumple en:</span> FlowGame.java, método draw, líneas 301–303.</p>
+<aside>Definición corta para decir en voz alta: polimorfismo es cuando una variable del tipo de la clase padre guarda objetos de clases hijas, y al llamar un método se ejecuta la versión de la clase real. Aquí: GameElement e → e.draw(ctx).</aside>
+</section>

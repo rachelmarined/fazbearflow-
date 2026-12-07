@@ -1,0 +1,34 @@
+<section id="resumen" class="one">
+<h1>Por qué lo usé</h1>
+<div class="cols">
+<div class="col">
+<h3 class="g">Herencia y abstracción</h3>
+<p class="r"><span class="k">Clase base del juego:</span> para obligar a que todo juego tenga los mismos pasos y reusar el molde en otro rompecabezas.</p>
+<p class="r"><span class="k">Base de niveles:</span> porque las 5 noches tienen la misma estructura: no repito código y agregar una noche es fácil.</p>
+<p class="r"><span class="k">Base de pantallas:</span> porque las 9 pantallas abren y cierran igual: lo escribo una vez y no olvido liberar memoria.</p>
+<p class="r"><span class="k">Elementos del juego:</span> porque todo lo del tablero se dibuja: si todos heredan de uno, los puedo tratar igual.</p>
+<h3 class="g">Polimorfismo</h3>
+<p class="r"><span class="k">Por qué:</span> para no llenar el código de if preguntando qué es cada cosa. Si agrego un elemento, el dibujo no cambia.</p>
+<h3 class="g">Recursividad</h3>
+<p class="r"><span class="k">En archivos:</span> porque una carpeta puede tener carpetas adentro y no sé cuántas: la recursión llega hasta el fondo sola.</p>
+<p class="r"><span class="k">En la lógica:</span> porque el tubo puede dar muchas vueltas: la recursión prueba cada camino sola.</p>
+<h3 class="g">Pilas</h3>
+<p class="r"><span class="k">Navegación:</span> porque regresar siempre vuelve a la última pantalla, y eso es justo lo que hace una pila.</p>
+<p class="r"><span class="k">Acciones:</span> porque deshacer siempre quita lo último que hice, y la pila saca primero lo último.</p>
+</div>
+<div class="col">
+<h3 class="g">Colas</h3>
+<p class="r"><span class="k">Eventos del juego:</span> para que ninguna jugada se pierda ni se procese en desorden si el jugador toca rápido.</p>
+<p class="r"><span class="k">Sonidos:</span> para que pedir un sonido no haga esperar al juego: se forma y el hilo de audio lo toca.</p>
+<p class="r"><span class="k">Mensajes:</span> para que si llegan varios avisos juntos no se tapen y se lean todos.</p>
+<h3 class="g">Hilos</h3>
+<p class="r"><span class="k">Temporizador:</span> para que el tiempo corra exacto aunque la pantalla esté ocupada dibujando.</p>
+<p class="r"><span class="k">Audio:</span> porque cargar y tocar sonidos tarda: en otro hilo, el juego no se traba.</p>
+<p class="r"><span class="k">Lógica:</span> para que revisar el tablero no congele el dibujo mientras el jugador arrastra.</p>
+<h3 class="g">Archivos binarios</h3>
+<p class="r"><span class="k">Guardar y recuperar:</span> porque guarda el objeto completo de una vez y el jugador no puede editarlo a mano para hacer trampa.</p>
+<p class="r"><span class="k">Sobrevive al cierre:</span> para no perder el progreso aunque se cierre de golpe: por eso guardo cada 20 s y al salir.</p>
+<p class="r"><span class="k">No existe o dañado:</span> para que un archivo malo no tumbe el juego: mejor aviso o creo uno nuevo.</p>
+</div>
+</div>
+</section>

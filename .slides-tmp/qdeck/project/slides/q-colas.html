@@ -1,0 +1,26 @@
+<section id="q-colas" class="q">
+<p class="eyebrow">Pregunta 10 · Colas</p>
+<h2>“Enséñeme dónde están por lo menos 2 colas.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">Eventos del juego · game › FlowGame</p>
+<div class="ref"><p class="ln">22 · 94</p><p class="what">cola · post() encola toques y arrastres</p></div>
+<div class="ref"><p class="ln">LogicThread 25</p><p class="what">take(): la procesa el hilo de lógica</p></div>
+<p class="cls">Efectos de sonido · audio › AudioManager</p>
+<div class="ref"><p class="ln">22 · 43</p><p class="what">cola · play() encola</p></div>
+<div class="ref"><p class="ln">73</p><p class="what">run(): la procesa el hilo de audio</p></div>
+<p class="cls">Mensajes en pantalla · ui › MessageQueue</p>
+<div class="ref"><p class="ln">15 · 20</p><p class="what">cola · push() encola</p></div>
+<div class="ref"><p class="ln">24 · 13</p><p class="what">render() procesa · 2.4 s cada uno</p></div>
+<p class="cls">structures (colas propias)</p>
+<div class="ref"><p class="ln">LinkedQueue 14 · 21</p><p class="what">enqueue · dequeue</p></div>
+<div class="ref"><p class="ln">SyncQueue 8 · 14</p><p class="what">put · take</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">Tengo tres. La de eventos del juego está en FlowGame, línea 22: los toques y arrastres se encolan en la 94 y los procesa el hilo de lógica. La de sonidos está en AudioManager, línea 22: play los encola y el hilo de audio los toca. La de mensajes está en MessageQueue, línea 15: se muestran uno por uno, 2.4 segundos cada uno. Usé colas porque las cosas se atienden en el orden en que llegan.</p>
+</div>
+</div>
+<aside>FIFO = primero en entrar, primero en salir. SyncQueue es una LinkedQueue protegida con synchronized para que dos hilos la usen a la vez.</aside>
+</section>

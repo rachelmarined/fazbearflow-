@@ -1,0 +1,22 @@
+<section id="q-danado" class="q">
+<p class="eyebrow">Pregunta 17 · Archivos binarios</p>
+<h2>“Enséñeme dónde contempla que un archivo no exista o esté dañado.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">data › FileManager</p>
+<div class="ref"><p class="ln">52</p><p class="what">no existe → devuelve null</p></div>
+<div class="ref"><p class="ln">56</p><p class="what">catch IOException, ClassNotFound, ClassCast</p></div>
+<div class="ref"><p class="ln">57–58</p><p class="what">“Archivo danado o ilegible” → null</p></div>
+<p class="cls">data › UserManager (qué hace con el null)</p>
+<div class="ref"><p class="ln">52</p><p class="what">login: avisa “perfil dañado”</p></div>
+<div class="ref"><p class="ln">87</p><p class="what">sin perfil: no abre la sesión</p></div>
+<div class="ref"><p class="ln">89 · 91</p><p class="what">sin prefs o stats: crea unas nuevas</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">En FileManager, en el método read. Si el archivo no existe, la línea 52 devuelve null. Si está dañado, el catch de la línea 56 atrapa el error, escribe que está dañado y devuelve null. Así el juego no se cae. Luego UserManager decide qué hacer: en el login avisa que el perfil está dañado, en la 52, y si faltan las preferencias o las estadísticas crea unas nuevas, en la 89 y la 91.</p>
+</div>
+</div>
+<aside>Nunca se lanza la excepción hacia arriba: siempre termina en null y alguien decide qué hacer.</aside>
+</section>

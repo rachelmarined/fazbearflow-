@@ -1,0 +1,22 @@
+<section id="q-pila-acciones" class="q">
+<p class="eyebrow">Pregunta 09 · Pilas</p>
+<h2>“Enséñeme la pila de acciones del jugador.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">game › FlowGame</p>
+<div class="ref"><p class="ln">23</p><p class="what">LinkedStack&lt;int[][]&gt; undo (máx. 60)</p></div>
+<div class="ref"><p class="ln">147</p><p class="what">undo.push(): apila al soltar un trazo</p></div>
+<div class="ref"><p class="ln">180</p><p class="what">undo.pop(): despila al presionar deshacer</p></div>
+<div class="ref"><p class="ln">182</p><p class="what">board.restore(): vuelve el tablero atrás</p></div>
+<p class="cls">structures › LinkedStack</p>
+<div class="ref"><p class="ln">22 · 28</p><p class="what">push · pop</p></div>
+<div class="ref"><p class="ln">44</p><p class="what">dropBottom(): bota la más vieja si pasa de 60</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">La pila de acciones está en el paquete game, clase FlowGame, línea 23. Cada vez que el jugador suelta un trazo, guardo una copia del tablero con push, en la línea 147. Cuando presiona deshacer, saco la última con pop, en la 180, y en la 182 el tablero vuelve como estaba. La usé porque deshacer siempre quita lo último que hice primero.</p>
+</div>
+</div>
+<aside>Tiene límite de 60 para no gastar memoria: si se llena, se borra la acción más vieja (LinkedStack 44).</aside>
+</section>

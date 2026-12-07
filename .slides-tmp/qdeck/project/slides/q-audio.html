@@ -1,0 +1,22 @@
+<section id="q-audio" class="q">
+<p class="eyebrow">Pregunta 13 · Hilos</p>
+<h2>“Enséñeme el hilo de audio.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">audio › AudioManager</p>
+<div class="ref"><p class="ln">11</p><p class="what">implements Runnable</p></div>
+<div class="ref"><p class="ln">38 · 40</p><p class="what">new Thread(this, “AudioThread”) · start()</p></div>
+<div class="ref"><p class="ln">22 · 43 · 45</p><p class="what">su cola · play() · music() encolan</p></div>
+<div class="ref"><p class="ln">73–87</p><p class="what">run(): saca de la cola y reproduce</p></div>
+<div class="ref"><p class="ln">94 · 129 · 148</p><p class="what">postRunnable: lo pasa al hilo principal</p></div>
+<div class="ref"><p class="ln">26 · 54–70</p><p class="what">volatile · métodos synchronized</p></div>
+<div class="ref"><p class="ln">164–171</p><p class="what">dispose(): se detiene</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">El hilo de audio está en el paquete audio, clase AudioManager. Implementa Runnable en la línea 11 y se crea en la 38 con el nombre AudioThread. Cuando el juego pide un sonido, play lo mete a la cola en la 43, y el hilo, en run de la 73 a la 87, los va sacando. El sonido se toca en el hilo principal con postRunnable, en la 94, porque libGDX lo pide. Lo hice así para que el juego no espere a que cargue o suene nada.</p>
+</div>
+</div>
+<aside>Diferencia: este usa implements Runnable; los otros usan extends Thread. Las dos formas son válidas.</aside>
+</section>

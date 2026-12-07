@@ -1,0 +1,11 @@
+<section id="preguntas1" class="alt">
+<div class="head">
+<p class="eyebrow">Practica · piensa la respuesta y haz clic para verla</p>
+<h2>Preguntas que puede hacer el docente (1/2)</h2>
+</div>
+<div class="qa"><p class="q">¿Dónde está la clase abstracta del juego y quién hereda de ella?</p><p class="a fragment">AbstractPuzzleGame (game/, línea 3). FlowGame la extiende e implementa start, update, draw, checkVictory, setPaused y stop con @Override.</p></div>
+<div class="qa"><p class="q">¿Dónde hay recursión y cuál es la condición de parada?</p><p class="a fragment">Board.dfs (176) para cuando cell == target. FileManager.deleteRecursive (62) para cuando no existe o es archivo; borra los hijos antes que la carpeta.</p></div>
+<div class="qa"><p class="q">¿Cómo funciona el botón de deshacer?</p><p class="a fragment">Pila LinkedStack undo (FlowGame 23). Al soltar un trazo, push de una copia del tablero (147). DESHACER hace pop (180) y board.restore.</p></div>
+<div class="qa"><p class="q">¿Por qué hicieron su propia pila y cola?</p><p class="a fragment">Para mostrar cómo funcionan: nodos enlazados (top, next). SyncQueue además añade synchronized y wait/notifyAll para que varios hilos la usen seguros.</p></div>
+<aside>Practica en voz alta: responde antes de hacer clic.</aside>
+</section>

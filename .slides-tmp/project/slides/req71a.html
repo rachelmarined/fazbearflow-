@@ -1,0 +1,13 @@
+<section id="req71a">
+<div class="head">
+<p class="eyebrow">7.1 Herencia y abstracción · lo que pide el PDF (1/2)</p>
+<h2>Requisito → dónde está → qué hace</h2>
+</div>
+<table class="req">
+<tr><th>Lo que pide el PDF</th><th>Dónde está</th><th>Explicación corta</th></tr>
+<tr><td>Clase base abstracta de juego que defina iniciar, actualizar, dibujar y verificar victoria; el juego concreto hereda de ella.</td><td>AbstractPuzzleGame.java · 3 ← FlowGame.java · 15</td><td>start (9), update (11), draw (13) y checkVictory (15) son abstract; FlowGame los escribe con @Override.</td></tr>
+<tr><td>Clase base para los niveles, de la que hereden los cinco niveles con su dificultad.</td><td>BaseLevel.java · 9 ← Night1 … Night5 (línea 3)</td><td>Métodos abstractos 54–62: size, timeLimit, hints, allowedFails… Cada noche da sus números.</td></tr>
+<tr><td>Clase base para las pantallas con lo común: mostrar, ocultar, liberar recursos.</td><td>BaseScreen.java · 23 ← 9 pantallas</td><td>show (59), hide (77) y dispose (111) se escriben una vez en la base; cada hija solo pone su fondo con background() (44).</td></tr>
+</table>
+<aside>Lee la columna izquierda: es casi palabra por palabra lo que dice el PDF. Si el profe lee un punto, tú respondes con la columna del medio.</aside>
+</section>

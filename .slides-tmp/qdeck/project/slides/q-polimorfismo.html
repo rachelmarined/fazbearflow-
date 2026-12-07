@@ -1,0 +1,24 @@
+<section id="q-polimorfismo" class="q">
+<p class="eyebrow">Pregunta 05 · Polimorfismo</p>
+<h2>“Enséñeme dónde se usa el polimorfismo.”</h2>
+<div class="cols">
+<div class="where">
+<p class="label">Dónde está</p>
+<p class="cls">game › FlowGame</p>
+<div class="ref"><p class="ln">301</p><p class="what">List&lt;GameElement&gt; elements</p></div>
+<div class="ref"><p class="ln">302</p><p class="what">ordena por layer()</p></div>
+<div class="ref"><p class="ln">303</p><p class="what">e.draw(ctx): la misma llamada para todos</p></div>
+<div class="ref"><p class="ln">307–345</p><p class="what">buildElements() llena la lista</p></div>
+<div class="ref"><p class="ln">314 · 317–318</p><p class="what">CellTint · PipeSegment</p></div>
+<div class="ref"><p class="ln">322 · 325 · 335</p><p class="what">AnimatronicNode · WallSegment · HintMarker</p></div>
+<p class="cls">Otras jerarquías</p>
+<div class="ref"><p class="ln">LevelFactory 8</p><p class="what">devuelve BaseLevel (5 noches)</p></div>
+<div class="ref"><p class="ln">ScreenNavigator 17</p><p class="what">setScreen() recibe cualquier BaseScreen</p></div>
+</div>
+<div class="say">
+<p class="label gold">Qué digo (dónde + por qué)</p>
+<p class="speech">Está en FlowGame, en el paquete game. En buildElements, de la 307 a la 345, meto objetos de cinco clases distintas en una sola lista de tipo GameElement, la clase padre. Luego, en la línea 303, hago e.draw() para todos con la misma llamada, y cada objeto se dibuja a su manera. Lo usé porque así no tengo que preguntar qué clase es cada uno. Las jerarquías con 3 o más hijas son elementos con 5, niveles con 5 y pantallas con 9.</p>
+</div>
+</div>
+<aside>Si pregunta por las 2 jerarquías: GameElement (5 hijas) y BaseLevel (5 hijas). Y además BaseScreen (9).</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="archivos" class="alt">
+<div class="head">
+<p class="eyebrow">7.7 Archivos binarios</p>
+<h2>Todo se guarda en .dat con serialización</h2>
+</div>
+<div class="row" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;flex:0.9">
+<p class="where">Carpeta de cada usuario</p>
+<p class="code">users/&lt;usuario&gt;/<br>&nbsp;&nbsp;profile.dat &nbsp;&nbsp;<span class="c">UserProfile</span><br>&nbsp;&nbsp;prefs.dat &nbsp;&nbsp;&nbsp;&nbsp;<span class="c">UserPreferences</span><br>&nbsp;&nbsp;stats.dat &nbsp;&nbsp;&nbsp;&nbsp;<span class="c">UserStats</span><br>&nbsp;&nbsp;slots/<br>&nbsp;&nbsp;&nbsp;&nbsp;slot1.dat &nbsp;&nbsp;<span class="c">SaveSlot</span><br>&nbsp;&nbsp;&nbsp;&nbsp;slot2.dat …</p>
+<p>Cada clase <span class="hl">implements Serializable</span>, así Java la convierte a bytes con <span class="hl2">ObjectOutputStream</span>.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;flex:1.1">
+<div class="card"><h3>Guardar · FileManager.write (31)</h3><p class="desc">Escribe primero a un archivo <span class="hl2">.tmp</span> y luego lo mueve encima del real. Si el programa se cae a mitad, el archivo viejo queda sano.</p></div>
+<div class="card"><h3>Leer · FileManager.read (51)</h3><p class="desc">Si el archivo no existe o está dañado, atrapa la excepción y devuelve <span class="hl2">null</span> en vez de cerrarse.</p></div>
+<div class="card green"><h3>Archivo dañado o faltante</h3><p class="desc">checkLogin devuelve <span class="ok">CORRUPT</span> (UserManager 52). openSession recrea prefs y stats si faltan (89, 91). loadSlots deja vacío un slot roto (Session 22).</p></div>
+</div>
+</div>
+<aside>“Sobrevive al cierre”: el AutoSaveThread guarda periódicamente y en logout/dispose se hace un guardado final.</aside>
+</section>
